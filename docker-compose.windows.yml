@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mcp-memory:
+    build: .
+    container_name: mcp-memory
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@host.docker.internal:5432/mcp_memory
+      - MCP_SERVER_NAME=memory
+      - MCP_SERVER_VERSION=1.0.0
+      - NODE_ENV=production
+      - EMBEDDINGS_MODEL=Xenova/all-MiniLM-L6-v2
+      - SEARCH_DEFAULT_LIMIT=10
+    volumes:
+      - model-cache:/app/.cache
+      - D:\MyClaudeData\memory-system\logs:/app/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - mcp-network
+    stdin_open: true
+    tty: true
+
+volumes:
+  model-cache:
+
+networks:
+  mcp-network:
+    driver: bridge
+
+# Note: This compose file assumes PostgreSQL is already running on the host
+# Connect to existing PostgreSQL using host.docker.internal
